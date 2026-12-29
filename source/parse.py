@@ -1,21 +1,39 @@
+# if someone is editing this, just let you know that this code is absolutely ASS, viewer discretion is adviced (:
 import yaml
 import os
+from os import listdir
+from os.path import isfile, join
+import sys
 import rss
 
 import log
 
 from markdown2 import markdown
-
+	
 def write(file2): #undertale ass code over here
-	result = parse(file2)
+	all_posts = [f for f in listdir(file2)]
+	file_nmbr = file2 + "/" + all_posts[0]
+
+	result = parse(file_nmbr)
 	os.chdir("../")
 	if not os.path.exists("out"):
 		os.mkdir("out")
 	os.chdir("out")
-	with open("index.html", "w") as f:
+	if not os.path.exists("posts"):
+		os.mkdir("posts")
+	os.chdir("posts")
+
+	with open(file_nmbr, 'r') as file3:
+		text_raw = markdown(file3.read(), extras=['metadata'])
+
+	slug = text_raw.metadata['slug']
+
+	with open(slug + ".html", "w") as f:
 		f.write(result)
 
 def parse(file2): # parse func begins here
+
+	#print(os.getcwd())
 	os.chdir("../.nimbus")
 	with open("conf.yaml", "r", encoding="utf-8") as file:
 		content = yaml.load(file, Loader=yaml.FullLoader)
@@ -33,7 +51,8 @@ def parse(file2): # parse func begins here
 	slug = text_raw.metadata['slug']
 
 	os.chdir("../")
-	os.chdir("styles")
+	os.chdir("nimbus")
+	os.chdir(os.getcwd() + "/styles")
 
 	d = open(content.get("style") + ".css")
 	style = d.read()
@@ -90,7 +109,7 @@ def parse(file2): # parse func begins here
 
 	html = header + text_raw + footer
 	if content['rss'] == 'true':
-		rss.generatefeed()
+	  rss.generatefeed(content)
 	log.info("Done!")
 	return html
 	write.write()

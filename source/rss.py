@@ -5,9 +5,7 @@ import yaml
 import log
 from rfeed import *
 
-def generatefeed():
-    with open("../.nimbus/conf.yaml", "r", encoding="utf-8") as file:
-        content = yaml.load(file, Loader=yaml.FullLoader)
+def generatefeed(content):
 
     feed = Feed(
         title = content.get("title"),
