@@ -236,3 +236,5 @@ Thumbs.db
 .nimbus/*
 out/*
 out/feed.xml
+conf.yaml
+feed.xml

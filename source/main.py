@@ -1,3 +1,4 @@
+#! /usr/bin/python3
 import argparse
 
 import set as sett # ummm this works ig
@@ -26,6 +27,8 @@ init = commands.add_parser(
     help="Init or re-init a repository"
 )
 
+init.add_argument("folder", help="the folder to init your nimbus page")
+
 args = parser.parse_args()
 
 if args.command == "set":
@@ -33,9 +36,10 @@ if args.command == "set":
 	value = "".join(map(str, args.value)) 
 	sett.set(option, value)
 elif args.command == "init":
-	initt.init()
+	folder = "".join(map(str, args.folder))
+	initt.init(folder)
 elif args.command == "build":
 	file = "".join(map(str, args.file))
-	parse.write(file)
+	parse.parse(file)
 else:
 	parser.print_help()
